@@ -1,0 +1,134 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class instrument
+{
+protected:
+    string name;
+    string sound;
+
+public:
+    instrument(string n, string s)
+    {
+        name = n;
+        sound = s;
+    }
+
+    virtual void play()
+    {
+        cout << name << ": " << sound << endl;
+    }
+
+    virtual ~instrument() {}
+};
+
+class trumpet : public instrument
+{
+public:
+    trumpet() : instrument("Trumpet", "doot") {}
+
+    void play() override
+    {
+        cout << name << ": ";
+        for (int i = 0; i < 3; i++)
+            cout << sound << " ";
+        cout << endl;
+    }
+};
+
+class violin : public instrument
+{
+public:
+    violin() : instrument("Violin", "vwa") {}
+
+    void play() override
+    {
+        cout << name << ": ";
+        for (int i = 0; i < 5; i++)
+            cout << sound << " ";
+        cout << endl;
+    }
+};
+
+class piano : public instrument
+{
+public:
+    piano() : instrument("Piano", "Dee") {}
+
+    void play() override
+    {
+        cout << name << ": ";
+        for (int i = 0; i < 2; i++)
+            cout << sound << " ";
+        cout << endl;
+    }
+};
+
+class trombone : public instrument
+{
+public:
+    trombone() : instrument("Trombone", "Dwooooo~") {}
+
+    void play() override
+    {
+        cout << name << ": " << sound << endl;
+    }
+};
+
+class singer : public instrument
+{
+public:
+    singer() : instrument("Singer", "Blah") {}
+
+    void play() override
+    {
+        cout << name << ": ";
+        for (int i = 0; i < 6; i++)
+            cout << sound << " ";
+        cout << endl;
+    }
+};
+
+class orchestra
+{
+private:
+    vector<instrument*> instruments;
+
+public:
+    void addInstrument(instrument* i)
+    {
+        instruments.push_back(i);
+    }
+
+    void play()
+    {
+        for (instrument* i : instruments)
+        {
+            i->play();
+        }
+    }
+};
+
+int main()
+{
+    orchestra o;
+
+    trumpet t1;
+    violin v;
+    piano p;
+    trombone tb;
+    trumpet t2;
+    singer s;
+
+    o.addInstrument(&t1);
+    o.addInstrument(&v);
+    o.addInstrument(&p);
+    o.addInstrument(&tb);
+    o.addInstrument(&t2);
+    o.addInstrument(&s);
+
+    o.play();
+
+    return 0;
+}
